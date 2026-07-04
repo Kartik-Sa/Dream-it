@@ -1,0 +1,53 @@
+.sidebar{
+    width:20%;
+    position:fixed;
+    top:0;
+    left:0;
+    height:100vh;
+    z-index:1001;
+    background:#242741f3;
+    border-right:2px solid #161727;
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.2);
+    transform:translateX(-100%);
+    transition: transform 0.4s ease;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close{
+    position:absolute;
+    right:8px;
+    top:4px;
+    background: transparent;
+    border:none;
+    outline:none;
+    color:white;
+    font-size:20px;
+}
+
+.close:hover{
+    cursor:pointer;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+.open{
+    transform:translateX(0%);
+}

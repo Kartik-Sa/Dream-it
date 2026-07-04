@@ -1,0 +1,95 @@
+.searchContainer {
+  display: flex;
+  align-items: center;
+  background-color: #0F1229;
+  border: 1px solid #1F264E; 
+  border-radius: 50px;       
+  padding: 8px;
+  width:100%;
+  position: relative;
+}
+
+.searchIcon {
+  width: 20px;
+  height: 20px;
+  color: #7F75FF;      
+  margin-left: 15px;
+}
+
+.heading{
+    font-size:4.5em;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+}
+
+.gradientHeading{
+    font-size:4.5em;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.03em;
+    background: linear-gradient(to right, #1ae76c 0%, #90f8b0 50%, #aaf8e5 100%);
+    background-clip:text;
+    color:transparent;
+}
+
+.description{
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    color: black;
+    line-height: 1.6;
+    text-align: center;
+    font-size: 1.1em;
+}
+
+.introContent::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(247, 247, 247, 0.15) 0%, 
+    rgba(41, 223, 177, 0.05) 50%, 
+    rgba(11, 12, 22, 0) 100% 
+  );
+}
+.introContent{
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    width:100vw;
+    flex-direction: column;
+    gap:28px;
+    padding:5% 28%;
+    background-color: rgb(81, 99, 99);
+    height:100vh;
+    position:relative;
+    overflow: hidden;
+    z-index: 1;
+}
+.searchBox {
+  background: transparent;
+  border: none;
+  color: #A0A5C1; 
+  padding: 12px 15px;
+  width: 100%;
+  outline: none;
+  font-size: 16px;
+}
+
+.exploreBtn {
+  background: #6C5CE7;   
+  color: white;
+  border: none;
+  padding: 10px 30px;
+  border-radius: 40px;      
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.exploreBtn:hover {
+  background: #5E4AE3;     
+}

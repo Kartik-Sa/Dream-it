@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+.navg{
+    background-color: #242741;
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    height:60px;
+    padding:2%;
+    width:100%;
+    position:fixed;
+    z-index: 2;
+    top:0;
+}
+
+.name{
+    color:white;
+    list-style: none;
+}
+
+.line{
+    list-style: none;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    gap:20px;
+}
+.line:hover{
+    cursor:pointer;
+}
+
+.items{
+    color:#949EAE;
+    font-size:1.1em;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+}
+.it{
+    color:blue;
+}
+
+.btns{
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    gap:15px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+}
+.signinbutton {
+  background-color: transparent;
+  border: 1.5px solid rgba(127, 117, 255, 0.4); 
+  color: #FFFFFF;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+
+.signinbutton:hover {
+  border-color: rgba(127, 117, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.started{
+    background-color: rgb(81, 99, 99);
+    color:#FFFFFF;
+    padding:8px 16px;
+    border-radius: 8px;
+}
+
+.started:hover{
+    cursor:pointer;
+}
+
+.profile{
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    height:60px;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile_intro{
+    display:flex;
+    cursor:pointer;
+    gap:6px;
+}
+.welcome_pc{
+    font-size:16px;
+    color:white;
+    display:block;
+}
+.welcome_mobile{
+    display:none;
+}
+.dropdown{
+    display:none;
+    position:absolute;
+    top:100%;
+    
+    background-color: #cbcbf1;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    z-index:1002;
+    min-width:200px;
+}
+
+.active{
+    display:block;
+}
+
+.profile:hover .dropdown{
+    display:block;
+}
+
+.profile_options{
+    display:block;
+    text-decoration: none;
+    color:green;
+    list-style: none;
+    padding:5%;
+}
+
+.profile_options li{
+    padding-bottom:10%;
+}
+
+.signout{
+    padding:0.4em;
+    background-color: transparent;
+    border:1px solid blueviolet
+}
+
+@media(max-width:880px){
+    .welcome_pc{
+        display:none;
+    }
+    .dropdown{
+        right:0;
+    }
+    .welcome_mobile{
+        display:block;
+    }
+}
