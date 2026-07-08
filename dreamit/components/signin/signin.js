@@ -1,8 +1,9 @@
+"use client";
 import { useRef,useState } from "react";
 import style from "./signup.module.css";
 import api from "@/lib/api";
 import { useAuth } from "@/context/authcontext";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 function Signin({login,close}) {
     const emailRef=useRef(null);
     const passwordRef=useRef(null);
@@ -17,7 +18,7 @@ function Signin({login,close}) {
             password:passwordRef.current.value
             };
             const response= await api.post('/auth/login',payload);
-            // setUser(response.data);
+            setUser(response.data);
             setMessage("Login Successfully");
             setTimeout(()=>{
               close();

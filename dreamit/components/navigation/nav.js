@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 import style from "./nav.module.css";
 import { useState } from "react";

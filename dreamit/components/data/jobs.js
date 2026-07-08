@@ -1,3 +1,4 @@
+"use client";
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { 
@@ -9,7 +10,7 @@ import {
 export default function DreamItDashboard() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [hideOutliers, setHideOutliers] = useState(false); // Default to showing all now that we have better data
+  const [hideOutliers, setHideOutliers] = useState(false);
 
   useEffect(() => {
     axios.get('http://localhost:8000/api/job-opportunities')
@@ -31,12 +32,10 @@ export default function DreamItDashboard() {
     );
   }
 
-  // Filter for scatter chart
   const chartData = hideOutliers 
     ? data.filter(item => item.demand < 50000 && item.competition < 50000)
     : data;
 
-  // Medians for scatter chart lines
   const medianDemand = chartData.length 
     ? chartData.reduce((sum, item) => sum + item.demand, 0) / chartData.length 
     : 0;
@@ -45,18 +44,14 @@ export default function DreamItDashboard() {
     ? chartData.reduce((sum, item) => sum + item.competition, 0) / chartData.length 
     : 0;
 
-  // --- BAR CHART DATA PREP ---
-  // 1. Sort by highest demand, take top 10
   const topDemandData = [...chartData]
     .sort((a, b) => b.demand - a.demand)
     .slice(0, 10);
 
-  // 2. Sort by highest competition, take top 10
   const topCompetitionData = [...chartData]
     .sort((a, b) => b.competition - a.competition)
     .slice(0, 10);
 
-  // Custom Tooltip for Scatter Chart
   const CustomScatterTooltip = ({ active, payload }) => {
     if (active && payload && payload.length) {
       const pointData = payload[0].payload;
@@ -84,7 +79,7 @@ export default function DreamItDashboard() {
     <div className="p-8 bg-gray-50 min-h-screen font-sans">
       <div className="max-w-7xl mx-auto space-y-8">
         
-        {/* --- SCATTER PLOT SECTION --- */}
+        
         <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
           <header className="mb-6 flex flex-col md:flex-row md:justify-between md:items-end gap-4">
             <div>
@@ -130,10 +125,8 @@ export default function DreamItDashboard() {
           </div>
         </div>
 
-        {/* --- BAR CHARTS SECTION --- */}
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
-          
-          {/* Bar Chart 1: Top Demand */}
+
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
             <h2 className="text-xl font-bold text-gray-800 mb-2">Top 10 Industries by Demand</h2>
             <p className="text-sm text-gray-500 mb-6">Industries currently hiring the most workers.</p>
@@ -158,7 +151,6 @@ export default function DreamItDashboard() {
             </div>
           </div>
 
-          {/* Bar Chart 2: Top Competition */}
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
             <h2 className="text-xl font-bold text-gray-800 mb-2">Top 10 Industries by Competition</h2>
             <p className="text-sm text-gray-500 mb-6">Industries with the highest number of job seekers.</p>

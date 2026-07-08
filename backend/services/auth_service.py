@@ -210,7 +210,7 @@ async def login_user(
         key="access_token",
         value=token,
         httponly=True,
-        secure=False,  # True in production with HTTPS
+        secure=False,  
         samesite="lax",
         max_age=60 * 60,
     )

@@ -1,3 +1,4 @@
+"use client";
 import style from "./intro.module.css"
 function Content() {
   return (

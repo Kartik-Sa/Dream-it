@@ -1,3 +1,4 @@
+"use client";
 import api from "@/lib/api";
 import { useRef} from "react";
 import { CircleCheck } from "lucide-react";

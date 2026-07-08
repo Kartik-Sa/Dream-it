@@ -1,3 +1,4 @@
+"use client";
 import { useRef, useState } from "react";
 import style from "./signup.module.css";
 import api from "@/lib/api";

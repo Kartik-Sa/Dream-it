@@ -1,10 +1,14 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
 import json
+
+from sqlalchemy.orm import Session
+
 from routers.auth import router as auth_router
-from database import engine
-from models import Base
+from database import engine, get_db
+from models import Base, Job, JobTag, Tag
+from sqlalchemy import String, Boolean, DateTime, Numeric, ForeignKey, or_, case, select, func
 
 Base.metadata.create_all(bind=engine)
 app = FastAPI()
@@ -20,40 +24,82 @@ app.add_middleware(
 app.include_router(auth_router)
 @app.get("/api/job-opportunities")
 def get_job_opportunities():
-    # 1. Load the EXCEL dataset (ensure the file is in the same directory)
-    # Changed from read_csv to read_excel
+
     df = pd.read_excel("comprehensive_job_market.xlsx")
 
-    # Clean up column names to prevent hidden space errors
     df.columns = df.columns.str.strip()
 
-    # Ensure Occupation_Sector is a string so we can search it safely
     df['Occupation_Sector'] = df['Occupation_Sector'].astype(str).str.strip()
 
-    # 2. Calculate COMPETITION (Seekers / Unemployed)
-    # Filter for rows where Occupation_Sector contains "No Occupa"
     competition_df = df[df['Occupation_Sector'].str.contains("No Occupa", case=False, na=False)]
     competition = competition_df.groupby('Industry_Name').size().reset_index(name='competition')
 
-    # 3. Calculate DEMAND (Available Jobs / Employed Workforce)
-    # Filter for rows where Occupation_Sector DOES NOT contain "No Occupa"
     demand_df = df[~df['Occupation_Sector'].str.contains("No Occupa", case=False, na=False)]
     demand = demand_df.groupby('Industry_Name').size().reset_index(name='demand')
 
-    # 4. Merge the data together by Industry
     merged = pd.merge(demand, competition, on='Industry_Name', how='outer').fillna(0)
 
-    # 5. Calculate Opportunity Score
-    # We add 1 to competition to avoid Division By Zero errors
     merged['score'] = merged['demand'] / (merged['competition'] + 1)
 
-    # 6. Clean up for the Frontend
     merged.rename(columns={'Industry_Name': 'industry'}, inplace=True)
 
-    # Drop any rows where the industry is missing or marked "Unknown"
     merged = merged[~merged['industry'].astype(str).str.contains("Unknown", case=False, na=False)]
 
-    # Convert to JSON records for the API response
     return json.loads(merged.to_json(orient="records"))
+
+
+@app.get("/api/jobs")
+def get_jobs(
+        search: str = "",
+        filter: str = "Salary",
+        page: int = 1,
+        limit: int = 9,
+        db: Session = Depends(get_db)
+):
+    stmt = select(Job)
+
+    # 1. Handle Search
+    if search:
+        stmt = stmt.outerjoin(JobTag, Job.id == JobTag.job_id) \
+            .outerjoin(Tag, JobTag.tag_id == Tag.id)
+        stmt = stmt.where(
+            or_(
+                Job.title.ilike(f"%{search}%"),
+                Job.category.ilike(f"%{search}%"),
+                Tag.tag_name.ilike(f"%{search}%")
+            )
+        ).distinct()
+
+    count_stmt = select(func.count()).select_from(stmt.subquery())
+    total_items = db.execute(count_stmt).scalar()
+
+    if filter == "Salary":
+        stmt = stmt.order_by(Job.salary.desc())
+    elif filter == "Demand":
+        stmt = stmt.order_by(Job.demand_score.desc())
+    elif filter == "Growth":
+        stmt = stmt.order_by(Job.growth_rate.desc())
+    elif filter == "Easy Entry":
+        entry_sort_logic = case(
+            (Job.entry_barrier == 'Low', 1),
+            (Job.entry_barrier == 'Medium', 2),
+            (Job.entry_barrier == 'High', 3),
+            else_=4
+        )
+        stmt = stmt.order_by(entry_sort_logic.asc())
+
+    offset = (page - 1) * limit
+    stmt = stmt.offset(offset).limit(limit)
+
+    jobs = db.execute(stmt).scalars().all()
+
+    total_pages = (total_items + limit - 1) // limit
+
+    return {
+        "items": jobs,
+        "total_items": total_items,
+        "total_pages": total_pages,
+        "current_page": page
+    }
 
 

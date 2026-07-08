@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import String, Boolean, DateTime
+from sqlalchemy import String, Boolean, DateTime, Numeric, ForeignKey, or_, case, select,DECIMAL
 from sqlalchemy.orm import Mapped, mapped_column
 
 from database import Base
@@ -56,3 +56,30 @@ class User(Base):
         default=datetime.utcnow,
         onupdate=datetime.utcnow
     )
+
+
+class Job(Base):
+    __tablename__ = "jobs"
+
+    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    title: Mapped[str] = mapped_column(String(255), index=True)
+    category: Mapped[str] = mapped_column(String(100))
+    salary: Mapped[int] = mapped_column()
+    demand_score: Mapped[int] = mapped_column()
+    growth_rate: Mapped[DECIMAL] = mapped_column(Numeric(5, 2))
+    entry_barrier: Mapped[str] = mapped_column(String(50))
+    image_url: Mapped[str] = mapped_column(String(500), nullable=True)
+
+
+class Tag(Base):
+    __tablename__ = "tags"
+
+    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    tag_name: Mapped[str] = mapped_column(String(50))
+
+
+class JobTag(Base):
+    __tablename__ = "job_tags"
+
+    job_id: Mapped[int] = mapped_column(ForeignKey("jobs.id"), primary_key=True)
+    tag_id: Mapped[int] = mapped_column(ForeignKey("tags.id"), primary_key=True)

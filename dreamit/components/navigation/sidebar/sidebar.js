@@ -1,3 +1,4 @@
+"use client";
 import style from "./sidebar.module.css"
 function Sidebar({open,close}){
     return (
